@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "Já Zerei: importe seus jogos",
+  "version": "0.8.0",
+  "description": "Leva notas, reviews e listas do Backloggd e do YGP, análises da Steam e a biblioteca da Epic pra Já Zerei. Não oficial.",
+  "icons": {
+    "16": "icons/mico-16.png",
+    "32": "icons/mico-32.png",
+    "48": "icons/mico-48.png",
+    "128": "icons/mico-128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://backloggd.com/*",
+        "https://www.backloggd.com/*"
+      ],
+      "js": [
+        "config.js",
+        "backloggd.js"
+      ],
+      "css": [
+        "backloggd.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://yourgamerprofile.com/*",
+        "https://www.yourgamerprofile.com/*"
+      ],
+      "js": [
+        "config.js",
+        "ygp.js"
+      ],
+      "css": [
+        "backloggd.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.epicgames.com/account/*",
+        "https://accounts.epicgames.com/account/*"
+      ],
+      "js": [
+        "config.js",
+        "epic.js"
+      ],
+      "css": [
+        "backloggd.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://steamcommunity.com/id/*",
+        "https://steamcommunity.com/profiles/*"
+      ],
+      "js": [
+        "config.js",
+        "steam.js"
+      ],
+      "css": [
+        "backloggd.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://jazerei.com/importar*",
+        "https://www.jazerei.com/importar*"
+      ],
+      "js": [
+        "config.js",
+        "jazerei.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/mico-48.png",
+        "icons/mico-caixa.png",
+        "icons/jazerei.svg",
+        "fonts/lexend.woff2"
+      ],
+      "matches": [
+        "https://backloggd.com/*",
+        "https://www.backloggd.com/*",
+        "https://yourgamerprofile.com/*",
+        "https://www.yourgamerprofile.com/*",
+        "https://www.epicgames.com/*",
+        "https://accounts.epicgames.com/*",
+        "https://steamcommunity.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Levar meus jogos pra Já Zerei",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/mico-16.png",
+      "32": "icons/mico-32.png",
+      "48": "icons/mico-48.png",
+      "128": "icons/mico-128.png"
+    }
+  }
+}

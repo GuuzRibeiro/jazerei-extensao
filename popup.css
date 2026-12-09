@@ -1,0 +1,43 @@
+/* Lexend, a fonte da Já Zerei, dentro da própria extensão. Antes vinha do
+   Google Fonts e a janelinha esperava a fonte chegar pra abrir (~8 s
+   num PC de teste, 02/12). swap: abre na hora e troca quando a fonte carrega. */
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/lexend.woff2") format("woff2");
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 260px;
+  font-family: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #140a22;
+  color: #fff;
+}
+main { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 18px 18px; text-align: center; }
+.mico { width: 84px; height: 84px; object-fit: contain; }
+h1 { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+p { margin: 0 0 6px; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+button, a#open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff00fb, #7b2ff7);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, a#open:hover { opacity: 0.9; }
+a#open, button.secondary { background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); }
+a#open img { height: 15px; width: auto; }
+[hidden] { display: none !important; }
